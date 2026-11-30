@@ -1457,6 +1457,7 @@
     "run-1454-c3mv-regex-equiv-nov29-stats.md",
     "run-1455-c3mv-regex-equiv-nov29-xor-fix-stats.md",
     "run-1456-c3mv-regex-equiv-nov30-bisim-leaf-soundness-stats.md",
-    "run-1457-qf-bv-sat-activity-doubles-truncate-60s-a14b918af-stats.md"
+    "run-1457-qf-bv-sat-activity-doubles-truncate-60s-a14b918af-stats.md",
+    "run-1458-qf-bv-sat-activity-doubles-stale-lowest-p1-60s-a14b918af-stats.md"
   ]
 }
