@@ -73,13 +73,10 @@
         if (evidence === "refuted" && !(r.counts && r.counts[1] > 0)) return false;
         if (evidence === "verified" && !(r.counts && r.counts[0] > 0)) return false;
         if (evidence === "rerun" && r.attempt <= 1) return false;
-        if (evidence === "aic" && r.aic === null) return false;
-        if (evidence === "unknown-aic" && r.aic !== null) return false;
         if (evidence === "no-artifacts" && r.artifacts !== 0) return false;
         return !search || [r.id, r.pr, r.title, r.branch, r.sha, r.model, r.release_sha]
           .some(value => String(value ?? "").toLowerCase().includes(search));
       });
-      const billed = rows.filter(r => r.aic !== null);
       const completed = rows.filter(r => r.audit === "completed");
       const props = data.outcomes.map((_, i) => completed.reduce((total, r) => total + r.counts[i], 0));
       const metrics = [
@@ -87,7 +84,6 @@
         [completed.length, "Completed audits", "Retained analysis evidence"],
         [rows.filter(r => r.action === "success").length, "Actions success", "Not audit completion"],
         [rows.filter(r => r.attempt > 1).length, "Actions rerun IDs", "Attempt > 1"],
-        [billed.reduce((sum, r) => sum + r.aic, 0), "Recorded AIC", `${billed.length}/${rows.length} runs; partial coverage`],
         [rows.filter(r => r.artifacts === 0).length, "No retained artifacts", "Evidence unavailable"],
       ];
       $("metrics").innerHTML = metrics.map(([n, title, hint]) =>
@@ -114,7 +110,6 @@
               Branch: ${escape(r.branch)}<br>Commit: ${githubLink(`https://github.com/Z3Prover/z3/commit/${r.sha}`, r.sha)}
               <br>Release evidence: ${escape(r.release_basis)}${r.release_sha ? " (" + escape(r.release_sha) + ")" : ""}
               <br>Model: ${escape(r.model || "Unknown")}<br>Retained artifacts: ${r.artifacts}
-              <br>AIC basis: ${escape(r.aic_basis.length ? r.aic_basis.join("; ") : "Unknown")}
             </div></details>
           </td>
           <td class="nowrap">${escape(r.date.slice(0, 10))}<br><small>${escape(r.date.slice(11, 16))} UTC</small></td>
@@ -122,7 +117,6 @@
           <td><span class="tag ${tone(r.action)}">${escape(label(r.action))}</span></td>
           <td><span class="tag ${tone(r.audit)}">${escape(label(r.audit))}</span></td>
           ${outcomes}
-          <td class="num" title="${escape(r.aic_basis.join("; "))}">${r.aic === null ? '<span class="muted">Unknown</span>' : number(r.aic)}</td>
           <td>${r.reports.length ? r.reports.map((report, i) => githubLink(report, r.reports.length === 1 ? "Report" : `Report ${i + 1}`)).join("<br>") : '<span class="muted">Not retained</span>'}</td>
         </tr>`;
       }).join("");

@@ -16,7 +16,7 @@
     a { color: #215f9f; }
     .muted, small { color: var(--muted); }
     .panel { margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; }
-    .metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
     .metric { padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
     .metric strong { display: block; font-size: 1.55rem; color: #1c3856; font-variant-numeric: tabular-nums; }
     .metric span { display: block; font-size: 12px; color: var(--muted); }
@@ -82,7 +82,6 @@
         <label>Evidence filter<select id="evidence">
           <option value="">All runs</option><option value="refuted">Has refuted properties</option>
           <option value="verified">Has verified properties</option><option value="rerun">Actions rerun (attempt &gt; 1)</option>
-          <option value="aic">Recorded AIC</option><option value="unknown-aic">Unknown AIC</option>
           <option value="no-artifacts">No retained artifacts</option>
         </select></label>
         <label>From (UTC)<input type="date" id="from" min="2026-09-01"></label>
@@ -100,7 +99,7 @@
             <th scope="col">Actions</th><th scope="col">Audit evidence</th>
             <th scope="col" class="num">Verified</th><th scope="col" class="num">Refuted</th>
             <th scope="col" class="num">Exhausted</th><th scope="col" class="num">Type/audit fail</th>
-            <th scope="col" class="num">AIC</th><th scope="col">Report</th>
+            <th scope="col">Report</th>
           </tr></thead>
           <tbody id="runs"></tbody>
         </table>
@@ -114,12 +113,11 @@
   </div>
   <section class="panel" aria-label="Scope and provenance">
     <details>
-      <summary><strong>Scope, billing coverage, and evidence gaps</strong></summary>
+      <summary><strong>Scope, provenance, and evidence gaps</strong></summary>
       <p>This is a static snapshot, not a live feed. The collection queried all upstream NFV workflows from September 1, 2026, across all releases, excluding Fstar audits and shuvendu-lahiri fork runs. Each run ID appears once with its latest Actions attempt. NFV internal repair retries are not Actions reruns.</p>
       <p>The earliest retained non-Fstar record is November 6, 2026. No September or October records were returned; this does not prove deleted runs never existed. Missing or expired artifacts do not imply a failed audit, zero properties, or zero credits.</p>
       <p>Property totals come only from completed latest-attempt audit summaries. A refuted property is an audit outcome, not an independently adjudicated Z3 bug. This run-level snapshot replaces the legacy dashboard, file-coverage map, and refutation review; it does not reconstruct their file-level proofs or adjudications.</p>
-      <p>AIC is recorded latest-attempt usage from available main-agent, nested-context, and detection streams. Historical billing coverage is partial; unknown values stay unknown, and the total is not a full-cohort cost. Credits are not rounded before aggregation.</p>
-      <p>v0.1.2 is the latest published release at collection time. Release/source groups reflect available runtime summaries or workflow source pins. A source-pinned row alone does not prove its runtime version. Expand a run title for release evidence, commit, model, artifact count, and billing basis.</p>
+      <p>Release/source groups reflect available runtime summaries or workflow source pins. A source-pinned row alone does not prove its runtime version. Expand a run title for release evidence, commit, model, and artifact count.</p>
       <div id="provenance"></div>
       <p>Maintainers: compact a verified history JSON with <code>python scripts/build_nfv_snapshot.py INPUT_JSON</code> and commit <code>assets/nfv-history-data.js</code>. No collector or refresh automation is deployed here.</p>
     </details>

@@ -12,8 +12,8 @@ from pathlib import Path
 
 COLUMNS = [
     "id", "date", "attempt", "pr", "title", "branch", "sha", "release",
-    "release_basis", "release_sha", "action", "audit", "aic", "counts",
-    "reports", "artifacts", "model", "aic_basis",
+    "release_basis", "release_sha", "action", "audit", "counts",
+    "reports", "artifacts", "model",
 ]
 OUTCOMES = ["verified", "refuted", "resources exhausted", "type-check/audit failure"]
 
@@ -43,9 +43,8 @@ def compact(source, digest):
             run["id"], run["created_at"], run["run_attempt"], run.get("number"),
             run["display_title"], run["head_branch"], run["head_sha"],
             run["release"], run["release_basis"], run.get("release_sha"),
-            run["conclusion"] or run["status"], run["audit_status"], run["aic"],
+            run["conclusion"] or run["status"], run["audit_status"],
             counts, run["report_urls"], run["artifact_count"], run.get("model"),
-            run["aic_basis"],
         ])
     return {
         "schema_version": 1,

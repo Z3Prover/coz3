@@ -27,7 +27,7 @@ def run_record():
 
 
 class CompactSnapshotTests(unittest.TestCase):
-    def test_latest_attempt_does_not_reuse_previous_audit_or_billing(self):
+    def test_latest_attempt_does_not_reuse_previous_audit(self):
         earlier = run_record()
         earlier.update(aic=8, audit_status="completed", summary={
             "run_id": 123, "run_attempt": 1, "analysis_completed": True,
@@ -42,15 +42,15 @@ class CompactSnapshotTests(unittest.TestCase):
         self.assertEqual(len(result["runs"]), 1)
         row = dict(zip(COLUMNS, result["runs"][0]))
         self.assertEqual(row["attempt"], 2)
-        self.assertIsNone(row["aic"])
         self.assertIsNone(row["counts"])
         self.assertEqual(row["audit"], "No retained audit result")
 
-    def test_zero_credits_remain_distinct_from_unknown(self):
+    def test_billing_data_is_not_deployed(self):
         run = run_record()
         run["aic"] = 0
         row = dict(zip(COLUMNS, compact(snapshot(run), "digest")["runs"][0]))
-        self.assertEqual(row["aic"], 0)
+        self.assertNotIn("aic", row)
+        self.assertNotIn("aic_basis", row)
         self.assertIsNone(row["counts"])
 
     def test_stale_summary_is_rejected(self):
@@ -79,9 +79,6 @@ class CompactSnapshotTests(unittest.TestCase):
         self.assertEqual(sum(r["audit"] == "infrastructure_failure" for r in rows), 3)
         self.assertEqual(sum(r["audit"] == "No retained audit result" for r in rows), 154)
         self.assertEqual(sum(r["artifacts"] == 0 for r in rows), 98)
-        billed = [r["aic"] for r in rows if r["aic"] is not None]
-        self.assertEqual(len(billed), 85)
-        self.assertAlmostEqual(sum(billed), 23281.096506, places=6)
         self.assertEqual([sum(r["counts"][i] for r in rows if r["counts"] is not None)
                           for i in range(4)], [146, 14, 7, 53])
         self.assertEqual({release: sum(r["release"] == release for r in rows)
