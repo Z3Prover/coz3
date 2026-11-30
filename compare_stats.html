@@ -2020,8 +2020,12 @@
             const nextDisabled = page >= pageCount - 1 ? 'disabled' : '';
             return `<div class="table-controls">` +
                 `<span>Rows ${start}-${end} of ${totalRows}</span>` +
+                `<button onclick="changeTablePage('${kind}', ${-page})" ${prevDisabled}>First page</button>` +
+                `<button onclick="changeTablePage('${kind}', -10)" ${prevDisabled}>Back 10 pages</button>` +
                 `<button onclick="changeTablePage('${kind}', -1)" ${prevDisabled}>Previous page</button>` +
                 `<button onclick="changeTablePage('${kind}', 1)" ${nextDisabled}>Next page</button>` +
+                `<button onclick="changeTablePage('${kind}', 10)" ${nextDisabled}>Forward 10 pages</button>` +
+                `<button onclick="changeTablePage('${kind}', ${pageCount - 1 - page})" ${nextDisabled}>Last page</button>` +
                 `<span>Page ${page + 1} / ${pageCount}</span>` +
                 `</div>`;
         }
