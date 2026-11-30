@@ -1455,6 +1455,7 @@
     "run-1452-qf-bv-double-hapinesss-canonical-true-truncate-false-10s-e078ccb24490349861c46a8de63e50339d952729-stats.md",
     "run-1453-c3mv-issue-backlog-c3mv-5s-20261129-stats.md",
     "run-1454-c3mv-regex-equiv-nov29-stats.md",
-    "run-1455-c3mv-regex-equiv-nov29-xor-fix-stats.md"
+    "run-1455-c3mv-regex-equiv-nov29-xor-fix-stats.md",
+    "run-1456-c3mv-regex-equiv-nov30-bisim-leaf-soundness-stats.md"
   ]
 }
