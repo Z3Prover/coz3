@@ -1483,6 +1483,7 @@
     "run-1480-seq-proof-pr11914-regexes-5s-7f11546d4dbf-stats.md",
     "run-1481-seq-proof-pr11914-QF_SLIA-5s-7f11546d4dbf-stats.md",
     "run-1482-seq-proof-pr11914-extra-strings-5s-7f11546d4dbf-stats.md",
-    "run-1483-c3mv-regex-equiv-dec01-base-6e3dd1508-stats.md"
+    "run-1483-c3mv-regex-equiv-dec01-base-6e3dd1508-stats.md",
+    "run-1484-c3mv-regexes-dec01-base-6e3dd1508-stats.md"
   ]
 }
