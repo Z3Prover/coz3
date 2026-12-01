@@ -1495,6 +1495,7 @@
     "run-1492-c3mv-extra-strings-dec01-pr11918-73e7260a1-stats.md",
     "run-1493-c3mv-qf-slia-dec01-pr11918-73e7260a1-stats.md",
     "run-1494-seq-recovery-pr11919-QF_S-5s-abd730e170a5-stats.md",
-    "run-1495-seq-recovery-pr11919-regexes-5s-abd730e170a5-stats.md"
+    "run-1495-seq-recovery-pr11919-regexes-5s-abd730e170a5-stats.md",
+    "run-1496-seq-recovery-pr11919-QF_SLIA-5s-abd730e170a5-stats.md"
   ]
 }
