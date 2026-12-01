@@ -1459,6 +1459,7 @@
     "run-1456-c3mv-regex-equiv-nov30-bisim-leaf-soundness-stats.md",
     "run-1457-qf-bv-sat-activity-doubles-truncate-60s-a14b918af-stats.md",
     "run-1458-qf-bv-sat-activity-doubles-stale-lowest-p1-60s-a14b918af-stats.md",
-    "run-1459-qf-bv-sat-activity-doubles-stale-lowest-p05-60s-a14b918af-stats.md"
+    "run-1459-qf-bv-sat-activity-doubles-stale-lowest-p05-60s-a14b918af-stats.md",
+    "run-1460-qf-bv-sat-activity-doubles-stale-lowest-p1-firstconflict-60s-ae9440f7c-stats.md"
   ]
 }
