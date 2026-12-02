@@ -1506,6 +1506,7 @@
     "run-1503-seq-audit-pr11938-QF_SLIA-5s-429337567358-stats.md",
     "run-1504-seq-audit-pr11938-extra-strings-5s-429337567358-stats.md",
     "run-1505-strings-z3-stats.md",
-    "run-1506-sat-smt-seq-string-extras-stats.md"
+    "run-1506-sat-smt-seq-string-extras-stats.md",
+    "run-1507-strings-z3-stats.md"
   ]
 }
