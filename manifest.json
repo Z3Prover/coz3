@@ -1511,6 +1511,7 @@
     "run-1508-sat-smt-seq-fixed-string-extras-6b4e5e9961-j128-stats.md",
     "run-1509-sat-smt-seq-fixed-regexes-6b4e5e9961-j128-stats.md",
     "run-1510-sat-smt-seq-fixed-QF_S-6b4e5e9961-j128-stats.md",
-    "run-1511-sat-smt-seq-timeout-fixes-string-extras-a21dd1d6ab-j128-stats.md"
+    "run-1511-sat-smt-seq-timeout-fixes-string-extras-a21dd1d6ab-j128-stats.md",
+    "run-1512-sat-smt-seq-timeout-fixes-regexes-a21dd1d6ab-j128-stats.md"
   ]
 }
