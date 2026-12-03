@@ -1507,6 +1507,7 @@
     "run-1504-seq-audit-pr11938-extra-strings-5s-429337567358-stats.md",
     "run-1505-strings-z3-stats.md",
     "run-1506-sat-smt-seq-string-extras-stats.md",
-    "run-1507-strings-z3-stats.md"
+    "run-1507-strings-z3-stats.md",
+    "run-1508-sat-smt-seq-fixed-string-extras-6b4e5e9961-j128-stats.md"
   ]
 }
