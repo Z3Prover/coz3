@@ -1508,6 +1508,7 @@
     "run-1505-strings-z3-stats.md",
     "run-1506-sat-smt-seq-string-extras-stats.md",
     "run-1507-strings-z3-stats.md",
-    "run-1508-sat-smt-seq-fixed-string-extras-6b4e5e9961-j128-stats.md"
+    "run-1508-sat-smt-seq-fixed-string-extras-6b4e5e9961-j128-stats.md",
+    "run-1509-sat-smt-seq-fixed-regexes-6b4e5e9961-j128-stats.md"
   ]
 }
