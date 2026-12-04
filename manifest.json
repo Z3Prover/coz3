@@ -1517,6 +1517,7 @@
     "run-1514-sat-smt-seq-model-fixes-string-extras-808a7a0acd-j128-stats.md",
     "run-1515-sat-smt-seq-model-fixes-regexes-808a7a0acd-j128-stats.md",
     "run-1516-sat-smt-seq-model-fixes-QF_S-808a7a0acd-j128-stats.md",
-    "run-1517-c3mv-QF_S-dec3-stats.md"
+    "run-1517-c3mv-QF_S-dec3-stats.md",
+    "run-1518-c3mv-QF_SLIA-dec3-stats.md"
   ]
 }
