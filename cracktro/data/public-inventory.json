@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "repository": "Z3Prover/z3",
-  "revision": "67ab3505fd1c54cd2bdfae9f8aa3c93e6d5a3a11",
-  "snapshot": "2026-12-13",
+  "revision": "a15196ee1b24a0135de456cadb0231d52665f697",
+  "snapshot": "2026-12-14",
   "scope": "Direct-child workflow YAML files at one pinned public source revision; includes historical entries; file presence does not imply enabled or successful execution.",
-  "source": "https://github.com/Z3Prover/z3/tree/67ab3505fd1c54cd2bdfae9f8aa3c93e6d5a3a11/.github/workflows",
-  "api": "https://api.github.com/repos/Z3Prover/z3/git/trees/67ab3505fd1c54cd2bdfae9f8aa3c93e6d5a3a11?recursive=1",
+  "source": "https://github.com/Z3Prover/z3/tree/a15196ee1b24a0135de456cadb0231d52665f697/.github/workflows",
+  "api": "https://api.github.com/repos/Z3Prover/z3/git/trees/a15196ee1b24a0135de456cadb0231d52665f697?recursive=1",
   "truncated": false,
   "ordinaryYaml": 40,
   "compiledAgentYaml": 18,
@@ -52,7 +52,7 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "blob": "5af8ad5e548e2371ad5afd0803d87e068aba5024",
+      "blob": "dea281c224274f6afe2c08e77ea968a656bb0da7",
       "category": "ordinary"
     },
     {
@@ -267,7 +267,7 @@
     },
     {
       "path": ".github/workflows/sea-mlir-nfv-audit.lock.yml",
-      "blob": "33825dc0bdf02d790c19abb0150639623452642b",
+      "blob": "317886c3abdb26f559edd1f10a2a2395ca1643ff",
       "category": "compiled-agent"
     },
     {

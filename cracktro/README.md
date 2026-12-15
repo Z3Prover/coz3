@@ -33,9 +33,9 @@ trace/specification work, and explicit review boundaries.
 example traces are explicitly illustrative. No private benchmark, workflow
 source excerpt, run data, person or credential is bundled.
 The only measured story is a public **Z3Prover/z3 workflow-file census** at
-revision `67ab3505fd1c54cd2bdfae9f8aa3c93e6d5a3a11`:
+revision `a15196ee1b24a0135de456cadb0231d52665f697`:
 40 ordinary YAML files and 18 compiled agent YAML files, collected
-2026-12-13 UTC. Historical files are included; this is not workflow activation,
+2026-12-14 UTC. Historical files are included; this is not workflow activation,
 health, fix rate or impact evidence.
 
 Three evidence panels quote pinned public Z3 source: the benchmark discussion
@@ -51,8 +51,8 @@ and [JSON snapshot](data/public-inventory.json).
 - Shared style/theme/helpers: `deck.js`; one slide per `deck\<id>.js`.
 - Keep script order in `index.html` aligned with metadata and stable ids.
 - Refresh the census: `node cracktro\refresh\public-inventory.mjs --write`.
-- Engine pinned to **githubnext/cracktro v0.4.1**.
-  Install: `gh skill install githubnext/cracktro skills/cracktro@v0.4.1 --agent universal --force`.
+- Engine pinned to **githubnext/cracktro v0.4.4**.
+  Install: `gh skill install githubnext/cracktro skills/cracktro@v0.4.4 --agent universal --force`.
 - Regenerate captions and reading metadata after edits:
   `node .agents\skills\cracktro\scaffold.mjs --reading`.
 - Validate source loading:
@@ -65,13 +65,15 @@ and [JSON snapshot](data/public-inventory.json).
 
 ## Validation snapshot
 
-Locally checked with Node 22 and Edge/Playwright on 2026-12-13 UTC:
-14 hash-linked slides; all 45 reveal frames fit without overflow, text overlap
-or text bleed; all three public excerpts match their pinned source. Keyboard
-routing, evidence-dialog focus return, map, captions and presenter notes were
-exercised. Every slide has a stored editorial story rank above 80. These are
-author-assessed ranks, not independent reviews. No optional full story-dossier
-suite or recorded-voice integration is configured.
+Locally checked with Node 22 and Edge/Playwright on 2026-12-15 UTC against
+cracktro v0.4.4: 14 hash-linked slides; all 59 reveal frames fit without
+overflow, text overlap or text bleed; all five public evidence excerpts match
+their pinned source; no broken arrows. Every slide, including the title and
+band headers, has a stored story rank of at least 80 (minimum 80.3, median
+87.9) from fresh reviewers who did not author the slide. The measured census
+is Z3Prover/z3 at a15196e (2026-12-14): 58 workflow files, 18 of them compiled
+agent workflows. Files are configuration, not runs. No optional full
+story-dossier suite or recorded-voice integration is configured.
 
 The deck uses native Cracktro navigation, slide map, notes, captions, reading,
 theme and audio services. No recorded voice track or remote analytics.

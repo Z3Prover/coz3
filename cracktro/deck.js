@@ -74,6 +74,27 @@
     .cz .closing h2 { font-size:110px; max-width:1400px; }
     .cz .links { display:flex; gap:30px; flex-wrap:wrap; font-size:26px; }
     .slide.bh .bh-t { font-size:26px !important; font-weight:650; }
+    .slide.bh .bh-head h2 { font-size:104px; line-height:1; }
+    /* Paired header motif: evidence widens across observe; each loop stop narrows the claim. */
+    .bh-row:has(li[data-go="2"])::after { content:""; position:absolute; left:0; right:0; bottom:-46px; height:22px; background:var(--bh); opacity:.55; }
+    .bh-row:has(li[data-go="2"])::after { clip-path:polygon(0 45%,100% 0,100% 100%,0 55%); }
+    .bh-row:has(li[data-go="2"])::before { position:absolute; right:0; bottom:-86px; font:600 18px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--bh2); }
+    .bh-row:has(li[data-go="2"])::before { content:"evidence held before acting →"; }
+        .bh-row:has(li[data-go="6"]) li::before { position:absolute; left:0; right:0; bottom:-92px; font:600 16px/1.15 var(--mono); color:var(--bh2); text-align:center; }
+    .bh li[data-go="6"]::before { content:"a routed bug"; } .bh li[data-go="7"]::before { content:"one failing input"; } .bh li[data-go="8"]::before { content:"a checked speedup"; }
+    .bh li[data-go="9"]::before { content:"an explained diff"; } .bh li[data-go="10"]::before { content:"partial insight"; } .bh li[data-go="11"]::before { content:"a proposal: last cut"; color:var(--bh); }
+    .bh li[data-go="12"]::before { content:"coda: where it lives"; opacity:.6; font-style:italic; } .bh li[data-go="12"]::after { display:none; }
+    .bh li[data-go="11"]::after { background:var(--bh2); opacity:1; box-shadow:0 0 12px var(--bh); }
+    .bh li[data-go="2"] .bh-n::after, .bh li[data-go="3"] .bh-n::after, .bh li[data-go="4"] .bh-n::after { font-size:.9em; letter-spacing:.2em; color:var(--bh); }
+    .bh li[data-go="2"] .bh-n::after { content:"■□□"; }
+    .bh li[data-go="3"] .bh-n::after { content:"■■□"; }
+    .bh li[data-go="4"] .bh-n::after { content:"■■■"; }
+    .bh-row:has(li[data-go="6"]) li { position:relative; overflow:visible; }
+    .bh-row:has(li[data-go="6"]) li::after { content:""; position:absolute; left:-12px; right:-12px; bottom:-56px; height:30px; background:var(--bh); opacity:.6; transform:scaleY(var(--claim)); }
+    .bh li[data-go="6"] { --claim:1; } .bh li[data-go="7"] { --claim:.8; } .bh li[data-go="8"] { --claim:.62; } .bh li[data-go="9"] { --claim:.46; }
+    .bh li[data-go="10"] { --claim:.32; } .bh li[data-go="11"] { --claim:.14; } .bh li[data-go="12"] { --claim:.1; }
+    .bh li[data-go="11"] { border-color:var(--bh2); background:color-mix(in srgb, var(--bh) 16%, transparent); }
+    .bh li[data-go="11"] .bh-n::after { content:"PEAK"; font-size:.7em; letter-spacing:.08em; color:var(--bh); }
     @media(prefers-reduced-motion:reduce) { .cz .beam { animation:none; } .cz .bar { transition:none; } }
     html.motion-off .cz .beam { animation:none; }
   `;
@@ -94,8 +115,8 @@
     width: 1920, height: 1080, css, sound,
     themes: { title: theme("#69e0cf"), observe: { ...theme("#69e0cf"), music: "observe" }, loop: { ...theme("#f3bb70", true), music: "loop" }, finale: theme("#69e0cf") },
     bands: {
-      observe: { title: "Make it observable", subtitle: "A solver improvement starts with a replayable question.", id: "make-it-observable", icon: "file" },
-      loop: { title: "Bound the loop", subtitle: "Route a signal, test a hypothesis, return evidence for review.", id: "bound-the-loop", icon: "pr" },
+      observe: { title: "Hold evidence, then act", kicker: "Answer · change · kit", subtitle: "A decided answer, a marked change, a replay kit.", question: "What does an agent need before it touches code?", id: "make-it-observable", icon: "file" },
+      loop: { title: "Every stop narrows a claim", kicker: "Narrow · verify · review", question: "What stops an agent from overclaiming?", id: "bound-the-loop", icon: "pr" },
     },
     solo: { title: "CoZ3", finale: "Your next experiment" },
     last: "finale",
@@ -119,7 +140,7 @@
       const step = (n, el) => (el.dataset.step = String(n), el);
       const head = (kicker, title, lede) => {
         const [short, ...rest] = kicker.split("/");
-        return h("header", {}, h("p", { class: "eyebrow" }, h("span", { class: "kicker" }, short.trim()), rest.length && ` / ${rest.join("/").trim()}`), h("h2", {}, title), lede && h("p", { class: "lede" }, lede));
+        return h("header", {}, h("p", { class: "eyebrow" }, h("span", { class: "kicker" }, short.trim()), rest.length ? ` / ${rest.join("/").trim()}` : null), h("h2", {}, title), lede && h("p", { class: "lede" }, lede));
       };
       const foot = (...children) => h("footer", { class: "foot" }, ...children.map(child => typeof child === "string" ? h("span", {}, child) : child));
       const link = (label, href) => h("a", { href, target: "_blank", rel: "noopener noreferrer" }, label);
