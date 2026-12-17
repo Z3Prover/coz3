@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Arena: Z3 inference rules</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem system-ui, sans-serif; max-width: 70rem; margin: auto; padding: 1rem; }
+  .results { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid GrayText; }
+</style>
+<h1>Lean Arena: Z3 inference rules</h1>
+<p>Measured 2026-12-17 (local validation) on Z3 revision <code>ca8308819ea4</code>.
+<a href="https://github.com/Z3Prover/z3/pull/12176">Lean Arena workflow proposal</a>.</p>
+<p><strong>154/154 cases passed</strong>, targeting 57 of 78 catalog rules.</p>
+<p>The case count measures pinned expectations. The route columns show what the checkers accepted:
+ACCEPT (all sampled steps), PARTIAL (some), FAIL or UNSUPPORTED (none), UNSOUND (a mutant accepted),
+NO CASE (no observed step), and N/A (verified checker not applicable).</p>
+<div class="results">
+<table>
+<thead><tr><th scope="col">Inference rule</th><th scope="col">Group</th><th scope="col">Cases passed / total</th><th scope="col">Lean scripts</th><th scope="col">Verified checker</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>asserted</code></th><td>Assertions and lemmas</td><td>10/10</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>hypothesis</code></th><td>Assertions and lemmas</td><td>2/2</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>lemma</code></th><td>Assertions and lemmas</td><td>2/2</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>true-axiom</code></th><td>Assertions and lemmas</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>goal</code></th><td>Assertions and lemmas</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>mp</code></th><td>Propositional reasoning</td><td>6/6</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>unit-resolution</code></th><td>Propositional reasoning</td><td>5/5</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>and-elim</code></th><td>Propositional reasoning</td><td>2/2</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>not-or-elim</code></th><td>Propositional reasoning</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>def-axiom</code></th><td>Propositional reasoning</td><td>6/6</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>iff-true</code></th><td>Propositional reasoning</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>iff-false</code></th><td>Propositional reasoning</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>commutativity</code></th><td>Propositional reasoning</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>distributivity</code></th><td>Propositional reasoning</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>intro-def</code></th><td>Propositional reasoning</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>apply-def</code></th><td>Propositional reasoning</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>hyper-res</code></th><td>Propositional reasoning</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>refl</code></th><td>Equality</td><td>1/1</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>symm</code></th><td>Equality</td><td>2/2</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>trans</code></th><td>Equality</td><td>3/3</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>trans*</code></th><td>Equality</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>monotonicity</code></th><td>Equality</td><td>15/15</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>rewrite</code></th><td>Rewriting</td><td>18/18</td><td>PARTIAL</td><td>N/A</td></tr>
+<tr><th scope="row"><code>rewrite*</code></th><td>Rewriting</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith farkas</code></th><td>Theory lemmas</td><td>4/4</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith bound</code></th><td>Theory lemmas</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith triangle-eq</code></th><td>Theory lemmas</td><td>3/3</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith implied-eq</code></th><td>Theory lemmas</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith</code></th><td>Theory lemmas</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith lp-input</code></th><td>Theory lemmas</td><td>2/2</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma arith lp-linear</code></th><td>Theory lemmas</td><td>1/1</td><td>ACCEPT</td><td>N/A</td></tr>
+<tr><th scope="row"><code>th-lemma array</code></th><td>Theory lemmas</td><td>1/1</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>nnf-pos</code></th><td>Quantifiers</td><td>1/1</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>nnf-neg</code></th><td>Quantifiers</td><td>1/1</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>sk</code></th><td>Quantifiers</td><td>2/2</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>mp~</code></th><td>Quantifiers</td><td>4/4</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>iff~</code></th><td>Quantifiers</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>quant-intro</code></th><td>Quantifiers</td><td>2/2</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>proof-bind</code></th><td>Quantifiers</td><td>1/1</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>quant-inst</code></th><td>Quantifiers</td><td>2/2</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>pull-quant</code></th><td>Quantifiers</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>push-quant</code></th><td>Quantifiers</td><td>0/0</td><td>NO CASE</td><td>N/A</td></tr>
+<tr><th scope="row"><code>elim-unused</code></th><td>Quantifiers</td><td>2/2</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>der</code></th><td>Quantifiers</td><td>1/1</td><td>UNSUPPORTED</td><td>N/A</td></tr>
+<tr><th scope="row"><code>log assume</code></th><td>Clause log (sat.smt)</td><td>6/6</td><td>PARTIAL</td><td>PARTIAL</td></tr>
+<tr><th scope="row"><code>log rup</code></th><td>Clause log (sat.smt)</td><td>5/5</td><td>ACCEPT</td><td>PARTIAL</td></tr>
+<tr><th scope="row"><code>log tseitin and</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log tseitin or</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log tseitin not</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log tseitin =&gt;</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log tseitin xor</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log tseitin iff</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log tseitin ite</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log tseitin ite-term</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log farkas</code></th><td>Clause log (sat.smt)</td><td>10/10</td><td>ACCEPT</td><td>PARTIAL</td></tr>
+<tr><th scope="row"><code>log bound</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>ACCEPT</td></tr>
+<tr><th scope="row"><code>log implied-eq</code></th><td>Clause log (sat.smt)</td><td>2/2</td><td>ACCEPT</td><td>PARTIAL</td></tr>
+<tr><th scope="row"><code>log cut</code></th><td>Clause log (sat.smt)</td><td>2/2</td><td>ACCEPT</td><td>FAIL</td></tr>
+<tr><th scope="row"><code>log nla</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>FAIL</td><td>FAIL</td></tr>
+<tr><th scope="row"><code>log arith</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log euf</code></th><td>Clause log (sat.smt)</td><td>2/2</td><td>ACCEPT</td><td>PARTIAL</td></tr>
+<tr><th scope="row"><code>log euf cc</code></th><td>Clause log (sat.smt)</td><td>2/2</td><td>ACCEPT</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log euf comm</code></th><td>Clause log (sat.smt)</td><td>2/2</td><td>ACCEPT</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log alldiff</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log array</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>ACCEPT</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log datatype</code></th><td>Clause log (sat.smt)</td><td>2/2</td><td>UNSUPPORTED</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log inst</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>UNSUPPORTED</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log bv</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>UNSUPPORTED</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log bit2eq</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>UNSUPPORTED</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log bit2ne</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log eq2bit</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>UNSUPPORTED</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log ne2bit</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log bv2int</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log fpa</code></th><td>Clause log (sat.smt)</td><td>1/1</td><td>UNSUPPORTED</td><td>UNSUPPORTED</td></tr>
+<tr><th scope="row"><code>log ff-pac</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log smt</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log res</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+<tr><th scope="row"><code>log cnf</code></th><td>Clause log (sat.smt)</td><td>0/0</td><td>NO CASE</td><td>NO CASE</td></tr>
+</tbody>
+</table>
+</div>
+</html>
