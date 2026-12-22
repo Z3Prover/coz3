@@ -1563,6 +1563,7 @@
     "run-1560-arena-qf16-20-QF_LRA-arena-simplify-39274616-stats.md",
     "run-1561-arena2-qfbv-simplify-4fbe35d8-stats.md",
     "run-1562-arena2-qfbv-arena-simplify-4fbe35d8-stats.md",
-    "run-1563-Z3-threads-1-MaxSMT-QF_LIA-120s-parallel_maxsmt-stats.md"
+    "run-1563-Z3-threads-1-MaxSMT-QF_LIA-120s-parallel_maxsmt-stats.md",
+    "run-1564-Z3-threads-1-MaxSMT-QF_LRA-120s-parallel_maxsmt-stats.md"
   ]
 }
