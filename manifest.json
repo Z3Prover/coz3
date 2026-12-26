@@ -1565,6 +1565,7 @@
     "run-1562-arena2-qfbv-arena-simplify-4fbe35d8-stats.md",
     "run-1563-Z3-threads-1-MaxSMT-QF_LIA-120s-parallel_maxsmt-stats.md",
     "run-1564-Z3-threads-1-MaxSMT-QF_LRA-120s-parallel_maxsmt-stats.md",
-    "run-1565-Z3-threads-1-MaxSMT-QF_NIA-120s-parallel_maxsmt-stats.md"
+    "run-1565-Z3-threads-1-MaxSMT-QF_NIA-120s-parallel_maxsmt-stats.md",
+    "run-1566-nla-fc-continue-base-QF_NIA-stats.md"
   ]
 }
