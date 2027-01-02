@@ -1,0 +1,14 @@
+{
+  "generated_at": "2027-01-02T13:31:58.912671+00:00",
+  "runs": [],
+  "bugs": [],
+  "unknowns": [],
+  "slow": [],
+  "report": {
+    "discussion_number": 9898,
+    "discussion_title": "CoZ3 run miner report 2027-01-02 13:34:47 UTC",
+    "discussion_url": "https://github.com/Z3Prover/bench/discussions/9898",
+    "workflow_run_id": 53304262200,
+    "workflow_run_url": "https://github.com/Z3Prover/bench/actions/runs/53304262200"
+  }
+}
